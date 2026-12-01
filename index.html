@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tang Chi In — CISC7204 data science portfolio. Premier League 2025/26 clubs that finished on the same points.">
+  <meta property="og:title" content="Tang Chi In — Data Science Portfolio">
+  <meta property="og:description" content="Equal points in the 2025/26 Premier League, checked against the match file and the player file.">
+  <meta property="og:type" content="website">
+  <title>Tang Chi In — Data Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);--text-3xl:clamp(2.5rem,1rem + 4vw,5rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;--space-32:8rem;
+      --font-display:'Newsreader',Georgia,serif;--font-body:'Manrope','Helvetica Neue',sans-serif;--font-mono:'IBM Plex Mono',monospace;
+      --color-bg:#f3f1ea;--color-surface:#faf9f5;--color-surface-2:#ffffff;--color-surface-offset:#e9e6dc;--color-surface-offset-2:#dfdbcf;--color-surface-dynamic:#d4d0c4;--color-divider:#d9d5ca;--color-border:#cbc7bb;--color-text:#1f2523;--color-text-muted:#59615e;--color-text-faint:#777d7b;--color-text-inverse:#fffdf8;--color-primary:#6A0DAD;--color-primary-hover:#560a8c;--color-primary-active:#3f0868;--color-primary-highlight:#f4e6fb;--color-orange:#d946ef;
+      --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;--transition-interactive:180ms cubic-bezier(.16,1,.3,1);--shadow-sm:0 1px 2px oklch(.2 .01 80/.06);--shadow-md:0 6px 22px oklch(.2 .01 80/.1);--content-wide:1200px
+    }
+    [data-theme="dark"]{--color-bg:#151817;--color-surface:#1b1f1e;--color-surface-2:#222725;--color-surface-offset:#2a302e;--color-surface-offset-2:#313835;--color-surface-dynamic:#3b4340;--color-divider:#303633;--color-border:#434a47;--color-text:#eef0eb;--color-text-muted:#b7bfbb;--color-text-faint:#919995;--color-text-inverse:#10211e;--color-primary:#d8a4ff;--color-primary-hover:#e4c2ff;--color-primary-active:#f0dbff;--color-primary-highlight:#3a2152;--color-orange:#f0abfc;--shadow-sm:0 1px 2px oklch(0 0 0/.2);--shadow-md:0 8px 26px oklch(0 0 0/.32)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{-moz-text-size-adjust:none;-webkit-text-size-adjust:none;text-size-adjust:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:5rem}body{min-height:100dvh;line-height:1.6;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg)}img,svg{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}a{color:inherit;text-decoration:none}a,button{transition:color var(--transition-interactive),background var(--transition-interactive),border-color var(--transition-interactive),transform var(--transition-interactive)}p,li{max-width:72ch;text-wrap:pretty}h1,h2,h3{line-height:1.08;text-wrap:balance}h1,h2{font-family:var(--font-display);font-weight:600}::selection{background:color-mix(in oklab,var(--color-primary) 24%,transparent)}:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}.skip{position:absolute;left:1rem;top:-100px;padding:.75rem 1rem;background:var(--color-primary);color:var(--color-text-inverse);z-index:20}.skip:focus{top:1rem}.container{width:min(calc(100% - 2rem),var(--content-wide));margin-inline:auto}.eyebrow{font:500 var(--text-xs)/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-primary)}
+    header{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--color-bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in oklab,var(--color-text) 10%,transparent)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:var(--text-sm)}.mark{width:34px;height:34px;color:var(--color-primary)}.navlinks{display:flex;align-items:center;gap:1.5rem;font-size:var(--text-sm)}.navlinks a:hover{color:var(--color-primary)}.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--color-border);border-radius:9999px;background:var(--color-surface)}
+    .hero{padding-block:clamp(4rem,8vw,8rem) 4rem}.hero-grid{display:grid;gap:2.5rem;align-items:end}.hero-copy h1{font-size:var(--text-3xl);max-width:14ch;margin-block:1rem}.lede{font-size:var(--text-lg);color:var(--color-text-muted);max-width:52ch}.availability{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font:500 var(--text-sm) var(--font-mono)}.dot{width:8px;height:8px;border-radius:50%;background:var(--color-primary);box-shadow:0 0 0 5px var(--color-primary-highlight)}.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.25rem;border:1px solid var(--color-border);border-radius:.5rem;font-size:var(--text-sm);font-weight:600;background:var(--color-surface)}.btn:hover{transform:translateY(-2px);border-color:var(--color-primary)}.btn-primary{background:var(--color-primary);color:var(--color-text-inverse);border-color:transparent}.btn-primary:hover{background:var(--color-primary-hover);border-color:transparent}.hero-visual{position:relative}.hero-visual img{width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--color-surface-2);border-radius:1rem;border:1px solid var(--color-border);box-shadow:var(--shadow-md)}.visual-note{position:absolute;right:1rem;bottom:-1.25rem;padding:.75rem 1rem;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:.5rem;font:500 var(--text-xs) var(--font-mono);box-shadow:var(--shadow-sm)}
+    section{padding-block:clamp(4rem,7vw,6rem)}.section-head{display:grid;gap:1rem;margin-bottom:2.5rem;border-top:1px solid var(--color-border);padding-top:1.25rem}.section-head h2{font-size:var(--text-2xl);max-width:16ch}.section-head p{color:var(--color-text-muted)}.projects{display:grid;gap:1.5rem}.project{display:grid;background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 12%,transparent);border-radius:.75rem;overflow:hidden}.project-featured{grid-template-columns:1fr}.project-visual{min-height:240px;display:grid;place-items:center;padding:1.5rem;background:var(--color-primary-highlight);overflow:hidden}.project-visual img{width:100%;max-height:340px;object-fit:contain;background:var(--color-surface-2);border-radius:.5rem}.project-visual.tall img{max-height:560px}.project-body{padding:clamp(1.5rem,4vw,2.5rem);display:flex;flex-direction:column;align-items:flex-start}.project-index{font:500 var(--text-xs) var(--font-mono);color:var(--color-primary)}.project h3{font-size:var(--text-xl);margin:1rem 0 .75rem}.project p{color:var(--color-text-muted)}.metric{margin-block:1.25rem;padding-block:1rem;border-block:1px solid var(--color-divider);width:100%;display:flex;gap:1.5rem;align-items:baseline}.metric strong{font:600 var(--text-xl) var(--font-display);color:var(--color-text)}.metric span{font-size:var(--text-sm);color:var(--color-text-muted)}.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:1.25rem}.tag{padding:.25rem .75rem;border-radius:9999px;background:var(--color-surface-offset);font:500 var(--text-xs) var(--font-mono)}.project-link{margin-top:1.5rem;font-size:var(--text-sm);font-weight:700;color:var(--color-primary)}.project-link:hover{color:var(--color-primary-hover)}.small-grid{display:grid;gap:1.5rem}.share-panel{display:grid;gap:.35rem;text-align:center;color:var(--color-primary)}.share-panel b{font:600 clamp(3rem,6vw,4.5rem)/1 var(--font-display)}.share-panel span{font:500 var(--text-xs) var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+    .about-grid{display:grid;gap:2.5rem}.about-copy h2{font-size:var(--text-2xl);margin:.75rem 0 1.5rem}.about-copy p+p{margin-top:1rem}.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;align-self:start}.skill{border-top:1px solid var(--color-border);padding-top:1rem}.skill strong{display:block;font-size:var(--text-sm);margin-bottom:.25rem}.skill span{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .process{background:var(--color-text);color:var(--color-bg)}.process .eyebrow,.process .step b{color:#d8a4ff}.process-grid{display:grid;gap:2rem}.process h2{font-size:var(--text-2xl)}.steps{display:grid;gap:1.5rem}.step{border-top:1px solid color-mix(in oklab,var(--color-bg) 25%,transparent);padding-top:1rem}.step b{font:500 var(--text-xs) var(--font-mono);color:var(--color-primary)}.step h3{font-size:var(--text-lg);margin-block:.5rem}.step p{font-size:var(--text-sm);color:color-mix(in oklab,var(--color-bg) 72%,transparent)}
+    .contact h2{font-size:var(--text-3xl);max-width:14ch;margin-block:.75rem 1.5rem}.contact p{color:var(--color-text-muted);max-width:52ch}.contact-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}footer{border-top:1px solid var(--color-border);padding-block:2rem;font-size:var(--text-xs);color:var(--color-text-muted)}.footer-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms cubic-bezier(.16,1,.3,1),transform 700ms cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:none}
+    @media(min-width:760px){.container{width:min(calc(100% - 4rem),var(--content-wide))}.hero-grid{grid-template-columns:1.05fr .95fr}.section-head{grid-template-columns:1fr 1fr;align-items:end}.project-featured{grid-template-columns:1.06fr .94fr}.small-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1.15fr .85fr}.process-grid{grid-template-columns:.7fr 1.3fr}.steps{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:680px){.navlinks a{display:none}.hero{padding-top:3rem}.hero-copy h1{font-size:var(--text-2xl)}.section-head h2,.about-copy h2{font-size:var(--text-xl)}.project h3{font-size:var(--text-lg)}.skills{grid-template-columns:1fr}.contact h2{font-size:var(--text-2xl)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="Tang Chi In home">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 31 14 9l7 17 5-12 9 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="9" r="2.5" fill="currentColor"/><circle cx="21" cy="26" r="2.5" fill="currentColor"/></svg>
+      <span>Tang Chi In / CISC7204</span>
+    </a>
+    <div class="navlinks">
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Lancaster · Min Xin Insurance · University of Macau</p>
+        <h1>Count it, then say what it is.</h1>
+        <p class="lede">I am Tang Chi In. I took a BSc in Mathematics and Statistics at Lancaster University, and I am now an Assistant Manager at Min Xin Insurance, on bancassurance, mortgage renewals, motor, and cash insurance. The MSc at Macau is where those habits meet a public season file.</p>
+        <div class="availability"><span class="dot"></span>Class G · Team 02 · completed</div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#skills">Skills and the job</a>
+          <a class="btn" href="#work">The season project</a>
+        </div>
+      </div>
+      <figure class="hero-visual reveal">
+        <img src="assets/lancaster_models.png" alt="Three probability models from the Lancaster first-year course: a binomial, a Poisson, and a normal curve." width="1200" height="480">
+        <figcaption class="visual-note">Model before the percentage</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Skills</p>
+          <h2>A degree, a desk, then a season file.</h2>
+        </div>
+        <p>The Lancaster modules named here are core on BSc Mathematics and Statistics. Optional modules change by year, so I have left them off. The insurance panels are worked examples of how I read a book of business. They are not Min Xin’s figures.</p>
+      </div>
+      <div class="projects">
+        <article class="project project-featured reveal">
+          <div class="project-visual tall">
+            <img src="assets/lancaster_models.png" alt="Binomial, Poisson, and normal distributions side by side.">
+          </div>
+          <div class="project-body">
+            <span class="project-index">Lancaster · Year 1</span>
+            <h3>Probability, and the picture that fits the variable</h3>
+            <p>The first statistics module starts from probability, not from a dashboard. A binomial count has a fixed number of trials. A Poisson count does not. A normal curve is for a measurement that can sit anywhere on a line. Goals and shots are counts. Goals per shot is a rate, and it only means something after you have said which total is on the bottom.</p>
+            <p>The same year also builds the rest of the toolkit: matrices and eigenvalues, calculus, and the habit of writing a short proof. Symmetry and sequences is where a definition has to cover more than the one example in front of you.</p>
+          </div>
+        </article>
+        <div class="small-grid">
+          <article class="project reveal">
+            <div class="project-visual">
+              <img src="assets/lancaster_regression.png" alt="Simulated scatter with a fitted line and a 95 percent band around the mean.">
+            </div>
+            <div class="project-body">
+              <span class="project-index">Lancaster · Year 2</span>
+              <h3>A line, and the band around it</h3>
+              <p>Multivariate Probability and Statistics is where several variables share one model. The figure is simulated, so the band can be shown without using anyone’s records. Linear algebra sits beside it: vector spaces, orthogonality, a decomposition you can compute. Applied Data Science is the messy-file module: look first, then choose a method, then say whether that method was even appropriate. Project Skills is the report, written so another person can follow the claim.</p>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual">
+              <img src="assets/lancaster_interval.png" alt="A simulated sampling distribution with the middle 95 percent shaded and zero marked.">
+            </div>
+            <div class="project-body">
+              <span class="project-index">Lancaster · Year 3</span>
+              <h3>The centre is not the whole answer</h3>
+              <p>Statistical Inference puts two languages next to each other. A frequentist interval asks what would recur if the sample were drawn again. A Bayesian answer starts from Bayes’ theorem and keeps the uncertainty in the sentence. Statistical Learning and Prediction moves to prediction: generalised linear models, a check that the model fits the rows you have, and what changes when there are more variables than observations. Real analysis is still there, underneath, so a limit is a defined object and not a gesture.</p>
+            </div>
+          </article>
+        </div>
+        <article class="project project-featured reveal">
+          <div class="project-visual tall">
+            <img src="assets/minxin_lines.png" alt="Four worked-example charts for bancassurance, mortgage renewal, motor claim frequency, and a cash-insurance sum insured. The title states these are not Min Xin figures.">
+          </div>
+          <div class="project-body">
+            <span class="project-index">Min Xin Insurance · Assistant Manager</span>
+            <h3>Four lines, each read as a rate</h3>
+            <p>Bancassurance is promotion through the bank. A conversation at the branch is not yet a proposal. I treat that gap as a rate: proposals over conversations, and I want to know which branch, and which week, the rate moved.</p>
+            <p>Mortgage renewal is the property cover a bank expects to see again. Policies come due. Some are renewed, some are still open, some are not. The job is to know which file is which before the anniversary passes.</p>
+            <p>Motor is a book of vehicles. The useful split is how often a claim arrives, and how large it is when it does. The panel is that frequency picture, not the company’s rating table.</p>
+            <p>Cash insurance is the line where the thing insured is money, on the premises or in transit. The first number on the schedule is the sum insured. The deductible sits under it. Cover is what remains. The company’s own totals stay in the office. Nothing from that book is in this repository.</p>
+          </div>
+        </article>
+        <article class="project project-featured reveal">
+          <div class="project-visual tall">
+            <img src="assets/goals_per_shot.png" alt="Goals per shot for all 20 Premier League clubs. Brentford is the highest, at 0.136.">
+          </div>
+          <div class="project-body">
+            <span class="project-index">University of Macau · applied</span>
+            <h3>The same rate, on a file I can publish</h3>
+            <p>At Macau the public match file is where the Lancaster checks get used in the open. Goals per shot is goals divided by shots. Brentford’s 55 from 405 shots is 0.136, the highest of the 20 clubs. Brighton take more shots and finish just behind on the rate. Team goals include penalties and opponent own goals, so the bar is not a measure of open-play finishing.</p>
+            <p>That is the applied part of the degree, carried into CISC7204: exploratory charts first, a denominator written down, and a sentence about what the chart refuses to say.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>One season, checked before it is quoted.</h2>
+        </div>
+        <p>The question is whether two clubs on the same calculated points already have the same profile. They do not. Points are 3 for a win and 1 for a draw, with no administrative deduction. Status: completed.</p>
+      </div>
+      <div class="projects">
+        <article class="project project-featured reveal">
+          <div class="project-visual">
+            <img src="assets/points_goal_difference.png" alt="Scatter of season points and goal difference. Arsenal finish on 85 points with a goal difference of +44. Wolves finish on 20 with −41.">
+          </div>
+          <div class="project-body">
+            <span class="project-index">01 / Team 02 · completed</span>
+            <h3>Clubs with the same Premier League points</h3>
+            <p>Brentford and Brighton both finish on 53, and both are 14 wins, 11 draws, and 13 losses. Brentford's goal difference is +3. Brighton's is +6. Chelsea and Fulham both finish on 52, at +6 and −4. Everton and Newcastle both finish on 49.</p>
+            <div class="metric"><strong>53</strong><span>points for Brentford and Brighton. Shot volume, goals conceded, and who scored are not shared.</span></div>
+            <p>Limitation: the comparison describes this season. It is not adjusted for opponent strength, and it does not say what the next season would do.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">matplotlib</span><span class="tag">seaborn</span></div>
+            <a class="project-link" href="https://github.com/leotci/data-science-project" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </div>
+        </article>
+        <div class="small-grid">
+          <article class="project reveal">
+            <div class="project-visual">
+              <img src="assets/home_away_points.png" alt="Home and away points for Brentford, Brighton, Chelsea, Fulham, Everton, and Newcastle.">
+            </div>
+            <div class="project-body">
+              <span class="project-index">02 / Assignment 01</span>
+              <h3>Attack, defence, and where the points were taken</h3>
+              <p>The pair proposal asks how attacking and defensive records relate to league points. Home and away are compared inside the same fixture, with a paired t-test and a Holm correction across three attacking metrics.</p>
+              <div class="metric"><strong>35–17</strong><span>Fulham's home and away points on a season of 52. Chelsea took 26 at each ground.</span></div>
+              <div class="tags"><span class="tag">pandas</span><span class="tag">SciPy</span><span class="tag">paired t-test</span></div>
+              <a class="project-link" href="https://github.com/leotci/cisc7204-pair-assignments/blob/main/github-upload/Assignment-01/Premier%20League%2025-26%20Analysis.ipynb" target="_blank" rel="noopener noreferrer">View Assignment 01 ↗</a>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual">
+              <div class="share-panel" role="img" aria-label="Igor Thiago scored 14 of Brentford's 45 non-penalty goals.">
+                <b>14 / 45</b>
+                <span>non-penalty goals</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-index">03 / Assignment 02</span>
+              <h3>Who scored the goals behind the points</h3>
+              <p>My part was the player file: 551 Premier League rows, a club-name map, and a denominator stated before the share. Igor Thiago scored 22 of Brentford's 53. With his 8 penalties removed from both sides, the share is 14 of 45.</p>
+              <div class="metric"><strong>0</strong><span>mismatches in 240 checks against the Assignment 01 club summary. Fixture goals, 1,045, exceed player goals, 1,005, by the 40 own goals.</span></div>
+              <div class="tags"><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">shares</span></div>
+              <a class="project-link" href="https://github.com/leotci/cisc7204-pair-assignments/blob/main/github-upload/Assignment-02/CISC7204-Assgn02-Pair03-RevisedProjectAnalysis.ipynb" target="_blank" rel="noopener noreferrer">View Assignment 02 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow">About</p>
+        <h2>Three chapters, one habit.</h2>
+        <p>Lancaster taught the models and the band around an estimate. Min Xin is where a renewal and a bank conversation have to be counted the same way. Macau is the public project, with Chen Iat Hong and then Class G Team 02. A chart can show that two clubs finished level. It cannot say why.</p>
+      </div>
+      <div class="skills reveal">
+        <div class="skill"><strong>Statistics</strong><span>Rates, goals per 90, paired differences, Holm correction</span></div>
+        <div class="skill"><strong>Data</strong><span>Python, pandas, NumPy, joins after a name map</span></div>
+        <div class="skill"><strong>Visualization</strong><span>matplotlib, seaborn, and the two charts on this page</span></div>
+        <div class="skill"><strong>Practice</strong><span>240 club checks, own goals kept apart from player goals</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" aria-labelledby="process-title">
+    <div class="container process-grid reveal">
+      <div>
+        <p class="eyebrow">How I work</p>
+        <h2 id="process-title">Name the comparison, then the limit.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Frame</h3><p>Ask whether equal points already mean an equal profile. Write it so someone else can recompute it.</p></div>
+        <div class="step"><b>02</b><h3>Test</h3><p>Map the club names, state the denominator, and rebuild the match totals before trusting a share.</p></div>
+        <div class="step"><b>03</b><h3>Deliver</h3><p>Two charts, the notebook, and one limitation: this season cannot give the cause.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container reveal">
+      <p class="eyebrow">Repositories</p>
+      <h2>The notebook is public.</h2>
+      <p>Run it from the project folder, with Datasets beside the notebook. python make_figures.py redraws the two charts on this page. The pair assignments sit in a second repository.</p>
+      <div class="contact-row">
+        <a class="btn btn-primary" href="https://github.com/leotci/data-science-project" target="_blank" rel="noopener noreferrer">Project repository</a>
+        <a class="btn" href="https://github.com/leotci/cisc7204-pair-assignments" target="_blank" rel="noopener noreferrer">Assignment 01 and 02</a>
+        <a class="btn" href="https://github.com/leotci" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container footer-row">
+    <span>© <span id="year"></span> Tang Chi In · MC660146</span>
+    <span>University of Macau · CISC7204</span>
+  </div>
+</footer>
+<script>
+(function () {
+  const button = document.querySelector("[data-theme-toggle]");
+  const root = document.documentElement;
+  let theme = "light";
+  const moon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const sun = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  function paint() {
+    root.setAttribute("data-theme", theme);
+    button.innerHTML = theme === "dark" ? sun : moon;
+    button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  paint();
+  button.addEventListener("click", function () {
+    theme = theme === "dark" ? "light" : "dark";
+    paint();
+  });
+})();
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
